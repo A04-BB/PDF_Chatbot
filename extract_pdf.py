@@ -1,8 +1,7 @@
 from pypdf import PdfReader
+from sentence_transformers import SentenceTransformer
 
-from pypdf import PdfReader
-
-
+model = SentenceTransformer("all-MiniLM-L6-v2")
 reader = PdfReader("project2-description.pdf")
 full_text = ""
 for page in reader.pages:
@@ -28,7 +27,10 @@ def split_string(text, chunk_size=500, overlap=50):
 
 chunks = split_string(full_text)
 
+embeddings = model.encode(chunks)
+
 
 print(f"Total chunks: {len(chunks)}")
 print(f"\nChunk 1:\n{chunks[0]}")
 print(f"\nChunk 2:\n{chunks[1]}")
+print(embeddings.shape)
